@@ -57,7 +57,7 @@ const HeroSection = () => {
                       "cursor-default sm:text-xl md:text-xl bg-clip-text max-w-xl"
                     )}
                   >
-                    全栈开发，关注交互叙事产品与数据工具
+                    全栈开发，参与创作者 Agent 开发，并主导产品数据后台
                   </p>
                   <p
                     className={cn(
@@ -65,8 +65,8 @@ const HeroSection = () => {
                       "cursor-default sm:text-base max-w-xl"
                     )}
                   >
-                    Full-stack development for interactive narrative products and
-                    data tools.
+                    Contributing to the creator agent, and owning the product data
+                    dashboard.
                   </p>
                 </BlurIn>
               </div>

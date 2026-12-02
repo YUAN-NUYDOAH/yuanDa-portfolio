@@ -186,12 +186,12 @@ export const EXPERIENCE: Experience[] = [
         en: "An AI interactive narrative product for female users.",
       },
       {
-        zh: "独立负责产品数据大盘（数据后台）：从埋点、入库、预聚合到可视化看板。",
-        en: "Independently owns the product data dashboard, from event tracking and ingestion to daily rollups and visualization.",
+        zh: "参与创作者 Agent 开发：工作流界面、故事结局模式的前后端衔接、creator-agent 的 Google SDK / provider 对齐、Gems 额度申请（管理端发放、24 小时冷却），以及双语言错误提示；后来完成翻拍改写入口、侧栏和首次进入故事树引导。",
+        en: "Contributed to the creator agent: workflow UI, story ending-mode plumbing, Google SDK / provider alignment, Gems quota requests (admin issuance, 24-hour cooldown), and dual-language error toasts; later completed the remake/rewrite entry, sidebar, and first-time story-tree guidance.",
       },
       {
-        zh: "同时参与 Creator Agent Flow 的部分功能：工作流界面、故事结局模式的前后端衔接、Google SDK / provider 对齐、Gems 额度申请流程，以及双语言错误提示。",
-        en: "Also contributed to Creator Agent Flow — not as sole owner — on workflow UI, story ending-mode plumbing, Google SDK / provider alignment, gems quota request flow, and dual-language error toasts.",
+        zh: "独立负责产品数据大盘（数据后台）：从埋点、入库、日粒度预聚合到可视化看板。",
+        en: "Independently owns the product data dashboard, from event tracking and ingestion to daily rollups and visualization.",
       },
     ],
     skills: [

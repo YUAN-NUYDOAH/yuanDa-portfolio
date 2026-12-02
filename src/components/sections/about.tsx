@@ -31,11 +31,12 @@ const AboutSection = () => {
           <div className="space-y-2">
             <p>
               目前在 Pixel Move 实习，参与面向女性用户的 AI 交互叙事产品
-              Walala，并独立负责产品数据大盘。
+              Walala。参与创作者 Agent 开发，并主导产品数据后台。
             </p>
             <p className="text-sm md:text-base text-muted-foreground/80">
-              Currently a fullstack intern at Pixel Move, working on Walala and
-              independently owning its product data dashboard.
+              Currently a fullstack intern at Pixel Move, working on Walala:
+              contributing to the creator agent, and independently owning the
+              product data dashboard.
             </p>
           </div>
         </div>

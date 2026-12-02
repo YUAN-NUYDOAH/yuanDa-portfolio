@@ -54,7 +54,7 @@ const Frame = ({
       priority={priority}
       onLoad={onImageLoad}
       sizes="(max-width: 768px) 100vw, 720px"
-      className="block h-auto w-full"
+      className="mx-auto block h-auto w-auto max-h-[min(70vh,40rem)] max-w-full"
     />
 
     {/* zoom affordance — revealed on hover only, never blurs the image */}

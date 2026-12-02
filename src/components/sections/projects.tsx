@@ -11,11 +11,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
-import projects, { Project } from "@/data/projects";
+import projects, { Project, projectScreenshotSrcs } from "@/data/projects";
 import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
+import SlideShow from "../slide-show";
 import { PhotoGallery } from "@/components/photo-lightbox";
 
 const ProjectsSection = () => {
@@ -33,6 +34,7 @@ const ProjectsSection = () => {
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const screenshotSrcs = projectScreenshotSrcs(project);
 
   return (
     <div className="flex items-center justify-center">
@@ -139,6 +141,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 {project.content}
+                {screenshotSrcs.length > 0 && (
+                  <div className="mt-10">
+                    <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
+                      截图
+                    </p>
+                    <SlideShow images={screenshotSrcs} />
+                  </div>
+                )}
                 {project.photos && project.photos.length > 0 && (
                   <div className="mt-10">
                     <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">

@@ -64,7 +64,72 @@ export type Project = {
   photos?: SitePhoto[];
 };
 
+export const projectScreenshotSrcs = (
+  project: Pick<Project, "id" | "screenshots">
+): string[] =>
+  project.screenshots.map((file) =>
+    file.startsWith("/") || file.startsWith("http")
+      ? file
+      : `${BASE_PATH}/${project.id}/${file}`
+  );
+
 const projects: Project[] = [
+  {
+    id: "creator-agent-flow",
+    category: "创作者 Agent",
+    title: "Walala 创作者 Agent Flow",
+    src: `${BASE_PATH}/creator-agent-flow/cover.webp`,
+    screenshots: [
+      "create-story.webp",
+      "generate-script.webp",
+      "character-settings.webp",
+      "story-tree.webp",
+      "review-publish.webp",
+      "enter-story.webp",
+      "recommended-feed.webp",
+      "character-chat.webp",
+    ],
+    skills: {
+      frontend: [PROJECT_SKILLS.ts],
+      backend: [PROJECT_SKILLS.ts],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            流程以 creator-agent 为中心，通过工具循环（ToolLoopAgent）调用模型，起草故事与角色、编辑并生成故事树，并支持线性、单结局与多结局（storyTreeMode）。产品提示词按层组织，覆盖角色聊天、故事树写作、角色素材，以及图片、视频与分镜生成。
+          </TypographyP>
+          <TypographyP className="font-mono text-muted-foreground">
+            The flow is centered on the creator agent. A tool loop
+            (ToolLoopAgent) calls the model to draft stories and characters,
+            edit and generate a story tree, and supports linear, single-ending,
+            and multi-ending modes (storyTreeMode). Product prompts are
+            organized by layer across character chat, story-tree writing,
+            character assets, and image, video, and storyboard generation.
+          </TypographyP>
+          <TypographyH3 className="my-4 mt-8">具体工作</TypographyH3>
+          <ul className="font-mono mb-2 list-disc list-outside ml-4 space-y-2">
+            <li>工作流界面。Workflow UI.</li>
+            <li>故事结局模式的前后端衔接。Story ending-mode plumbing.</li>
+            <li>
+              creator-agent 的 Google SDK / provider 对齐。Creator-agent Google
+              SDK and provider alignment.
+            </li>
+            <li>
+              Gems 额度申请（管理端发放、24 小时冷却）。Gems quota requests
+              (admin issuance, 24-hour cooldown).
+            </li>
+            <li>双语言错误提示。Dual-language error toasts.</li>
+            <li>
+              后来完成翻拍改写入口、侧栏，以及首次进入故事树引导。Later
+              completed the remake/rewrite entry, sidebar, and first-time
+              story-tree guidance.
+            </li>
+          </ul>
+        </div>
+      );
+    },
+  },
   {
     id: "walala-dashboard",
     category: "数据产品",
@@ -93,48 +158,23 @@ const projects: Project[] = [
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">范围</TypographyH3>
           <p className="font-mono mb-2">
-            覆盖从客户端埋点、服务端入库、日粒度预聚合到可视化看板的链路，支撑使用时长、转化与留存等运营指标。
+            覆盖从客户端埋点、服务端入库、日粒度预聚合与快照到可视化看板的链路，支撑使用时长、转化与留存等运营指标。
           </p>
           <p className="font-mono mb-2 text-muted-foreground">
             Covers the pipeline from event tracking and ingestion to daily
-            rollups and visualization, supporting engagement, conversion, and
-            retention metrics.
+            rollups, snapshots, and visualization, supporting engagement,
+            conversion, and retention metrics.
           </p>
-        </div>
-      );
-    },
-  },
-  {
-    id: "creator-agent-flow",
-    category: "产品功能",
-    title: "Creator Agent Flow",
-    src: `${BASE_PATH}/creator-agent-flow/cover.png`,
-    screenshots: ["cover.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.ts],
-      backend: [PROJECT_SKILLS.ts],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            在 Creator Agent Flow 中参与具体功能，而不是独立完成整条产品。
-          </TypographyP>
-          <TypographyP className="font-mono text-muted-foreground">
-            Contributions to Creator Agent Flow, not a claim of owning the
-            entire product.
-          </TypographyP>
-          <TypographyH3 className="my-4 mt-8">具体工作</TypographyH3>
-          <ul className="font-mono mb-2 list-disc list-outside ml-4 space-y-2">
-            <li>工作流界面。Workflow UI.</li>
-            <li>故事结局模式的前后端衔接。Story ending-mode plumbing.</li>
-            <li>
-              创作者 Agent 的 Google SDK / provider 对齐。Creator-agent Google
-              SDK and provider alignment.
-            </li>
-            <li>Gems 额度申请流程。Gems quota request flow.</li>
-            <li>双语言错误提示。Dual-language error toasts.</li>
-          </ul>
+          <TypographyH3 className="my-4 mt-8">统计口径</TypographyH3>
+          <p className="font-mono mb-2">
+            使用时长按前台可见的专注时段统计：切走标签页，或闲置 5 分钟，即停止计时。「看满 3 秒」按视频进度统计，而不是按页面是否聚焦。登录后，将游客数据归并到账号。
+          </p>
+          <p className="font-mono mb-2 text-muted-foreground">
+            Duration is counted as foreground-visible focused spans: the clock
+            stops if the tab is hidden, or after 5 minutes of idle. “Watched 3
+            seconds” follows video progress, not page focus. Guest data is
+            merged onto the account after login.
+          </p>
         </div>
       );
     },
@@ -144,7 +184,7 @@ const projects: Project[] = [
     category: "创新训练",
     title: "信安暖驿",
     src: PHOTOS.xinanNuanyiTeam.src,
-    screenshots: [PHOTOS.xinanNuanyiTeam.src],
+    screenshots: [],
     photos: XINAN_NUANYI_PHOTOS,
     skills: {
       frontend: [],
@@ -155,12 +195,13 @@ const projects: Project[] = [
         <div>
           <TypographyP className="font-mono">
             2025 国家级大学生创新创业训练计划「信安暖驿——基于信息保护的医患交流分享平台」。项目编号
-            202511647032。
+            202511647032。作为项目成员参与医患交流中的信息保护，并非项目负责人。
           </TypographyP>
           <TypographyP className="font-mono text-muted-foreground">
             2025 National College Student Innovation and Entrepreneurship
             Training Program: a doctor-patient communication platform with a
-            focus on information protection.
+            focus on information protection. Team member, not the project lead;
+            worked on information protection in doctor-patient communication.
           </TypographyP>
           <TypographyH3 className="my-4 mt-8">结题</TypographyH3>
           <p className="font-mono mb-2">2026 年 5 月校结题评审优秀。</p>
