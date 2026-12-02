@@ -26,6 +26,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
 
 # vercel
@@ -39,3 +42,6 @@ src/app/(components)
 
 # raw screenshot dump — source images; optimized versions live in each project dir
 public/assets/projects-screenshots/raw/
+
+# certificate originals that may contain personal ID numbers
+/private-originals/

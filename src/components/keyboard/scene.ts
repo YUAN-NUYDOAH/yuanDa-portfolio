@@ -161,7 +161,7 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
     const nodeId = model(skill.name, "0", materialId, motionId);
     if (skill.icon) {
       const iconId = newId("as");
-      doc.assets[iconId] = { id: iconId, kind: "texture", name: skill.icon, hash: `icon-${skill.name}`, size: 0 };
+      doc.assets[iconId] = { id: iconId, kind: "texture", name: skill.icon, hash: `icon-${skill.name}-png`, size: 0 };
       const logoMaterial = material(`Logo ${skill.name}`, {
         color: "#ffffff", roughness: 0.6, transparent: true,
         maps: { map: iconId, normalMap: null, roughnessMap: null },

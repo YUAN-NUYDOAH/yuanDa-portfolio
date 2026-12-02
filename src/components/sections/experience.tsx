@@ -5,17 +5,19 @@ import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PhotoGallery } from "@/components/photo-lightbox";
 
 const ExperienceSection = () => {
   return (
     <SectionWrapper
+      id="experience"
       className="flex flex-col items-center justify-center min-h-[120vh] py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="Experience"
-          desc="My professional journey."
+          title="经历"
+          desc="Experience"
           className="mb-12 md:mb-20 mt-0"
         />
 
@@ -74,7 +76,7 @@ const ExperienceCard = ({
                 <span className="absolute left-[3.5px] md:left-auto md:right-[3.5px] top-2 bottom-2 w-px bg-border" />
               )}
               {experience.periods.map((p, i) => {
-                const active = p.end === "Present";
+                const active = p.end === "至今" || p.end === "Present";
                 return (
                   <li
                     key={i}
@@ -104,11 +106,22 @@ const ExperienceCard = ({
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
+          <ul className="list-disc list-outside ml-4 space-y-3 text-base text-muted-foreground leading-relaxed">
             {experience.description.map((point, i) => (
-              <li key={i}>{point}</li>
+              <li key={i}>
+                <span className="text-foreground/90">{point.zh}</span>
+                {point.en && (
+                  <span className="mt-0.5 block text-sm text-muted-foreground/80">
+                    {point.en}
+                  </span>
+                )}
+              </li>
             ))}
           </ul>
+
+          {experience.photos && experience.photos.length > 0 && (
+            <PhotoGallery photos={experience.photos} variant="feature" />
+          )}
 
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {

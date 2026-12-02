@@ -16,11 +16,12 @@ import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
+import { PhotoGallery } from "@/components/photo-lightbox";
 
 const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
+      <SectionHeader id="projects" title="作品" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
@@ -138,6 +139,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 {project.content}
+                {project.photos && project.photos.length > 0 && (
+                  <div className="mt-10">
+                    <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
+                      照片
+                    </p>
+                    <PhotoGallery photos={project.photos} variant="feature" />
+                  </div>
+                )}
               </motion.div>
             </div>
           </ScrollArea>

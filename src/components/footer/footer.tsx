@@ -18,7 +18,16 @@ function Footer() {
         <Suspense fallback={null}>
           <CopyrightYear />
         </Suspense>{" "}
-        {config.author}. All rights reserved.
+        {config.author}. 基于{" "}
+        <a
+          href="https://github.com/Naresh-Khatri/3d-portfolio"
+          target="_blank"
+          rel="noreferrer"
+          className="underline-offset-4 hover:underline"
+        >
+          Naresh Khatri
+        </a>{" "}
+        的 3D Portfolio 模板（MIT）。
       </p>
       <SocialMediaButtons />
       <nav className="flex gap-4 sm:gap-6 z-10">

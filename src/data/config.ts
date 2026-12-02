@@ -1,44 +1,41 @@
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "笪媛媛｜全栈开发",
   description: {
-    long: "Explore the portfolio of Naresh, a full-stack developer and creative technologist specializing in interactive web experiences, 3D animations, and innovative projects. Discover my latest work, including Coding Ducks, The Booking Desk, Ghostchat, and more. Let's build something amazing together!",
+    long: "笪媛媛的个人主页。全栈开发，关注交互叙事产品与数据工具。浙江传媒学院虚拟现实技术专业大三。Full-stack development for interactive narrative products and data tools.",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "全栈开发，关注交互叙事产品与数据工具。Full-stack development for interactive narrative products and data tools.",
   },
   keywords: [
-    "Naresh",
+    "笪媛媛",
+    "全栈开发",
+    "个人主页",
+    "交互叙事",
+    "数据工具",
+    "浙江传媒学院",
+    "虚拟现实技术",
+    "Walala",
     "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "Coding Ducks",
-    "The Booking Desk",
-    "Ghostchat",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
+    "full-stack",
   ],
-  author: "Naresh Khatri",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
+  author: "笪媛媛",
+  // Intentionally unset: do not invent a public email.
+  email: "",
+  site: siteUrl,
 
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  githubUsername: "YUAN-NUYDOAH",
+  githubRepo: "yuanDa-portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    twitter: "",
+    linkedin: "",
+    instagram: "",
+    facebook: "",
+    github: "https://github.com/YUAN-NUYDOAH",
   },
 };
 export { config };

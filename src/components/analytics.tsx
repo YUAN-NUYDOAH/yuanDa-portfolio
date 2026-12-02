@@ -11,9 +11,12 @@ const isLocal = (h: string) =>
   h === "nareshkhatri.dev" ||
   h.endsWith(".nareshkhatri.dev");
 
-// records the deployment hostname once per browser, so I know where builds run.
+// Upstream template telemetry: a deployed copy can report its hostname once
+// per browser. This is opt-in via NEXT_PUBLIC_REPORT_TEMPLATE_USAGE=true.
 export default function Analytics() {
   React.useEffect(() => {
+    if (process.env.NEXT_PUBLIC_REPORT_TEMPLATE_USAGE !== "true") return;
+
     const host = window.location.hostname;
     if (isLocal(host)) return;
 
@@ -24,7 +27,6 @@ export default function Analytics() {
       /* private mode */
     }
 
-    // text/plain -> simple request, no preflight
     const body = new Blob([JSON.stringify({ host })], { type: "text/plain" });
     navigator.sendBeacon?.(ENDPOINT, body);
   }, []);

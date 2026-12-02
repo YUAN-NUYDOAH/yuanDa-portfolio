@@ -2,44 +2,39 @@ import { Link } from "@/types";
 
 const links: Link[] = [
   {
-    title: 'Home',
-    href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    title: "首页",
+    href: "/",
+    thumbnail: "/assets/nav-link-previews/landing.png"
   },
   {
-    title: 'About',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    title: "关于",
+    href: "/#about",
+    thumbnail: "/assets/nav-link-previews/about.png"
   },
   {
-    title: 'Skills',
-    href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    title: "技能",
+    href: "/#skills",
+    thumbnail: "/assets/nav-link-previews/skills.png"
   },
   {
-    title: 'Projects',
-    href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
-  },
-  // {
-  //   title: 'Skills',
-  //   href: '/skills',
-  //   thumbnail: '/assets/nav-link-previews/skills.png'
-  // },
-  // {
-  //   title: 'Testimonials',
-  //   href: '/testimonials',
-  //   thumbnail: '/assets/nav-link-previews/testimonials.png'
-  // },
-  {
-    title: 'Blogs',
-    href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
+    title: "经历",
+    href: "/#experience",
+    thumbnail: "/assets/nav-link-previews/about.png"
   },
   {
-    title: 'Contact',
-    href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
+    title: "作品",
+    href: "/#projects",
+    thumbnail: "/assets/nav-link-previews/projects.png"
+  },
+  {
+    title: "奖项",
+    href: "/#awards",
+    thumbnail: "/assets/nav-link-previews/about.png"
+  },
+  {
+    title: "联系",
+    href: "/#contact",
+    thumbnail: "/assets/nav-link-previews/contact.png"
   }
 ];
 

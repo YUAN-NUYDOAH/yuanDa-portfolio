@@ -1,9 +1,6 @@
 import { EmailTemplate } from "@/components/email-template";
-import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_MAX = 3;
@@ -26,6 +23,14 @@ const Email = z.object({
   message: z.string().min(10, "Message is too short!"),
 });
 export async function POST(req: Request) {
+  const contactTo = process.env.CONTACT_TO_EMAIL;
+  if (!process.env.RESEND_API_KEY || !contactTo) {
+    return Response.json(
+      { error: "Contact form is not configured yet." },
+      { status: 503 },
+    );
+  }
+
   try {
     const ip = req.headers.get("x-forwarded-for") ?? "unknown";
     if (isRateLimited(ip)) {
@@ -41,9 +46,10 @@ export async function POST(req: Request) {
     if (!zodSuccess)
       return Response.json({ error: zodError?.message }, { status: 400 });
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
-      to: [config.email],
+      from: "Portfolio <onboarding@resend.dev>",
+      to: [contactTo],
       subject: "Contact me from portfolio",
       react: EmailTemplate({
         fullName: zodData.fullName,

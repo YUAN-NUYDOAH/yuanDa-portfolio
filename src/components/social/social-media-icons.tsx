@@ -28,11 +28,12 @@ const BUTTONS = [
     href: config.social.instagram,
     icon: <SiInstagram size={"24"} color={"#fff"} />,
   },
-];
+].filter((button) => Boolean(button.href));
 
 const SocialMediaButtons = () => {
   const ref = useRef<HTMLDivElement>(null);
   const show = useInView(ref, { once: true });
+  if (BUTTONS.length === 0) return <div ref={ref} className="z-10" />;
   return (
     <div ref={ref} className="z-10">
       {show &&

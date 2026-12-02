@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Unbounded } from "next/font/google";
+import { Noto_Sans_SC, Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
 
@@ -25,8 +25,15 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
+const notoSansSC = Noto_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-cjk",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
+  // metadataBase follows config.site (local default is http://localhost:3000)
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -66,15 +73,22 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       className={[
         spaceGroteskSans.variable,
         unbounded.variable,
+        notoSansSC.variable,
         "font-sans",
       ].join(" ")}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
         {process.env.UMAMI_SITE_ID && (
           <Script
             defer
