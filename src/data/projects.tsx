@@ -134,8 +134,13 @@ const projects: Project[] = [
     id: "walala-dashboard",
     category: "数据产品",
     title: "Walala 产品数据大盘",
-    src: `${BASE_PATH}/walala-dashboard/cover.png`,
-    screenshots: ["cover.png"],
+    src: `${BASE_PATH}/walala-dashboard/cover.webp`,
+    screenshots: [
+      "overview.webp",
+      "guest-conversion.webp",
+      "user-tracking.webp",
+      "creator-analytics.webp",
+    ],
     skills: {
       frontend: [PROJECT_SKILLS.vue, PROJECT_SKILLS.ts],
       backend: [
