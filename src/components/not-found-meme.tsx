@@ -4,31 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
-
-const memes = [
-  {
-    name: "confused-travolta",
-    alt: "John Travolta looking around an empty room, confused about where everyone went.",
-    caption: "Even he can't find this page.",
-  },
-  {
-    name: "homer-disappearing",
-    alt: "Homer Simpson slowly disappearing into a hedge.",
-    caption: "Actual footage of this page disappearing.",
-  },
-  {
-    name: "confused-math",
-    alt: "A confused woman trying to make sense of floating math equations.",
-    caption: "Doing the math. Still getting 404.",
-  },
-  {
-    name: "napoleon-waiting",
-    alt: "Napoleon Dynamite sitting on some steps, waiting impatiently.",
-    caption: "Waiting won't make this page exist.",
-  },
-] as const;
+import { useLocale } from "@/components/i18n/locale-provider";
 
 export default function NotFoundMeme() {
+  const { t } = useLocale();
+  const memes = t.notFound.memes;
   const { reducedMotion, lowEnd } = usePerfProfile();
   const [paused, setPaused] = useState(false);
   const [meme, setMeme] = useState<(typeof memes)[number] | null>(null);
@@ -39,7 +19,7 @@ export default function NotFoundMeme() {
     // Pick after hydration so server and client markup agree on the first render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeme(memes[Math.floor(Math.random() * memes.length)]);
-  }, []);
+  }, [memes]);
 
   return (
     <figure className="overflow-hidden rounded-2xl border border-border bg-muted/40">
@@ -56,13 +36,13 @@ export default function NotFoundMeme() {
       </div>
       <figcaption className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 text-left">
         <span className="text-sm text-muted-foreground">
-          {meme?.caption ?? "Looking for this page..."}
+          {meme?.caption ?? t.notFound.looking}
         </span>
         {meme && allowAnimation && (
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}
-            aria-label={playing ? "Pause GIF" : "Play GIF"}
+            aria-label={playing ? t.notFound.pause : t.notFound.play}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {playing

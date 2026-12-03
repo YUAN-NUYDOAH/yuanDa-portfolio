@@ -4,8 +4,11 @@ import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { PhotoGallery } from "@/components/photo-lightbox";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { pick } from "@/lib/i18n";
 
 const AwardsSection = () => {
+  const { locale, t } = useLocale();
   return (
     <SectionWrapper
       id="awards"
@@ -14,8 +17,7 @@ const AwardsSection = () => {
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="awards"
-          title="奖项"
-          desc="Awards"
+          title={t.awards.title}
           className="mb-12 md:mb-16 mt-0"
         />
         <ul className="flex flex-col gap-5">
@@ -32,19 +34,16 @@ const AwardsSection = () => {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div className="space-y-1 min-w-0">
                       <p className="text-lg font-medium tracking-tight">
-                        {award.title}
+                        {pick(award.title, locale)}
                       </p>
                       {award.detail && (
-                        <p className="text-sm text-foreground/80">{award.detail}</p>
+                        <p className="text-sm text-foreground/80">
+                          {pick(award.detail, locale)}
+                        </p>
                       )}
                       {award.meta && (
                         <p className="text-sm text-muted-foreground leading-relaxed">
-                          {award.meta}
-                        </p>
-                      )}
-                      {award.metaEn && (
-                        <p className="text-xs text-muted-foreground/75 leading-relaxed">
-                          {award.metaEn}
+                          {pick(award.meta, locale)}
                         </p>
                       )}
                     </div>
@@ -63,7 +62,7 @@ const AwardsSection = () => {
 
         <div className="mt-12 md:mt-16">
           <h3 className="mb-4 text-sm uppercase tracking-[0.18em] text-muted-foreground">
-            其他
+            {t.awards.other}
           </h3>
           <ul className="flex flex-col divide-y divide-border/70 border-y border-border/70">
             {OTHER_AWARDS.map((award) => (
@@ -73,15 +72,12 @@ const AwardsSection = () => {
               >
                 <div className="space-y-1 min-w-0 pr-4">
                   <p className="text-sm md:text-base text-foreground/90">
-                    {award.title}
+                    {pick(award.title, locale)}
                   </p>
                   {award.detail && (
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      {award.detail}
+                      {pick(award.detail, locale)}
                     </p>
-                  )}
-                  {award.metaEn && (
-                    <p className="text-xs text-muted-foreground/75">{award.metaEn}</p>
                   )}
                 </div>
                 <p className="font-mono text-xs text-muted-foreground shrink-0">

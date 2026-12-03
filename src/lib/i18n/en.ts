@@ -1,0 +1,192 @@
+import type { Dictionary } from "./zh";
+
+export const en: Dictionary = {
+  name: "Evelyn",
+  meta: {
+    title: "Evelyn｜Full-stack Developer",
+    description:
+      "Evelyn's personal homepage. Full-stack development: contributing to the creator agent, and independently owning the product data dashboard. Junior in Virtual Reality Technology at Communication University of Zhejiang.",
+    descriptionShort:
+      "Full-stack development: contributing to the creator agent, and independently owning the product data dashboard.",
+    ogAlt: "Portfolio preview",
+    keywords: [
+      "Evelyn",
+      "full-stack",
+      "personal homepage",
+      "Creator Agent",
+      "interactive narrative",
+      "product dashboard",
+      "data tools",
+      "Communication University of Zhejiang",
+      "Virtual Reality Technology",
+      "Walala",
+    ],
+  },
+  nav: {
+    home: "Home",
+    about: "About",
+    skills: "Skills",
+    experience: "Experience",
+    projects: "Work",
+    awards: "Awards",
+    contact: "Contact",
+    menu: "Menu",
+    close: "Close",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
+  hero: {
+    greeting: "Hello, I'm",
+    subtitle:
+      "Full-stack development: contributing to the creator agent, and independently owning the product data dashboard",
+    contact: "Contact",
+    githubAria: "GitHub: YUAN-NUYDOAH",
+  },
+  about: {
+    title: "About",
+    school: "Communication University of Zhejiang",
+    college: "School of Television and Audiovisual Arts (School of Documentary)",
+    major: "Virtual Reality Technology · Junior",
+    intern:
+      "Currently a fullstack intern at Pixel Move, working on Walala, an AI interactive narrative product for female users: contributing to the creator agent, and independently owning the product data dashboard.",
+  },
+  skills: {
+    title: "Skills",
+    tools: "Tools I use often",
+    pressKey: "Press a key",
+  },
+  experience: {
+    title: "Experience",
+    present: "Present",
+  },
+  projects: {
+    title: "Work",
+    screenshots: "Screenshots",
+    photos: "Photos",
+    screenshotCount: (count: number) =>
+      count === 1 ? "1 screenshot" : `${count} screenshots`,
+    photoCount: (count: number) =>
+      count === 1 ? "1 photo" : `${count} photos`,
+    frontend: "Frontend",
+    backend: "Backend",
+    source: "Source",
+    visit: "Visit",
+  },
+  awards: {
+    title: "Awards",
+    other: "Other",
+  },
+  contact: {
+    title: "Contact",
+    heading: "Leave a message",
+    description: "You can leave a message with the form.",
+    descriptionBeforeEmail: "You can also email",
+    descriptionAfterEmail: ", or leave a message here.",
+    name: "Name",
+    namePlaceholder: "Your name",
+    email: "Email",
+    emailPlaceholder: "you@example.com",
+    message: "Message",
+    messagePlaceholder: "What would you like to talk about?",
+    privacy: "Your details will not be used for anything else.",
+    send: "Send",
+    sending: "Please wait",
+    successTitle: "Received",
+    successBody: "I will get back to you soon.",
+    errorTitle: "Couldn't send",
+    errorBody: "Please try again in a moment.",
+    errorName: "Please enter your name",
+    errorEmail: "Please enter a valid email",
+    errorMessage: "Please write a little more",
+  },
+  footer: {
+    basedOn: (name: string) => `Based on ${name}'s 3D Portfolio template (MIT).`,
+    switchToEnglish: "English",
+    switchToChinese: "中文",
+    switchToEnglishAria: "Switch to English",
+    switchToChineseAria: "切换到中文",
+  },
+  theme: {
+    toggle: "Toggle theme",
+  },
+  motion: {
+    reduce: "Reduce motion",
+    enable: "Enable motion",
+    reduceAria: "Reduce motion and disable 3D",
+    enableAria: "Enable motion and 3D",
+    nudgeTitle: "Reduced motion is on",
+    nudgeBody:
+      "The interactive 3D scene and animations are turned off. Want the full experience?",
+    enable3d: "Enable 3D",
+    noThanks: "No thanks",
+    dismiss: "Dismiss",
+  },
+  photos: {
+    view: (caption: string) => `View photo: ${caption}`,
+    close: "Close",
+    prev: "Previous photo",
+    next: "Next photo",
+    photo: "Photo",
+    closeHint: "Click the background or press Esc to close",
+  },
+  slides: {
+    open: "Open screenshot",
+    expand: "Expand",
+    projectShot: "Project screenshot",
+    zoomedShot: "Enlarged project screenshot",
+    prev: "Previous screenshot",
+    next: "Next screenshot",
+    prevSlide: "Previous slide",
+    nextSlide: "Next slide",
+  },
+  keyboard: {
+    explore: "Explore my skills",
+    hint: "Hover, tap, or press a key",
+    presses: (count: string) => `${count} keyboard presses by all visitors`,
+    unavailable: "Shared keyboard count unavailable",
+    renderedWith: "Rendered with Chibi",
+  },
+  notFound: {
+    metaTitle: "404 - Page Not Found",
+    metaDescription: "The page you're looking for doesn't exist or has been moved.",
+    heading: "Page not found",
+    body: "This page disappeared. Or maybe it never existed.",
+    back: "Back to home",
+    looking: "Looking for this page...",
+    pause: "Pause GIF",
+    play: "Play GIF",
+    memes: [
+      {
+        name: "confused-travolta",
+        alt: "John Travolta looking around an empty room, confused about where everyone went.",
+        caption: "Even he can't find this page.",
+      },
+      {
+        name: "homer-disappearing",
+        alt: "Homer Simpson slowly disappearing into a hedge.",
+        caption: "Actual footage of this page disappearing.",
+      },
+      {
+        name: "confused-math",
+        alt: "A confused woman trying to make sense of floating math equations.",
+        caption: "Doing the math. Still getting 404.",
+      },
+      {
+        name: "napoleon-waiting",
+        alt: "Napoleon Dynamite sitting on some steps, waiting impatiently.",
+        caption: "Waiting won't make this page exist.",
+      },
+    ],
+  },
+  domain: {
+    nowAt: (legacyHost: string, currentHost: string) =>
+      `${legacyHost} is now ${currentHost} — update your bookmarks.`,
+    dismiss: "Dismiss",
+  },
+  radial: {
+    hint: "Right-click anywhere to react",
+  },
+  dialog: {
+    close: "Close",
+  },
+};

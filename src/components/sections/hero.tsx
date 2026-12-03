@@ -2,17 +2,18 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub } from "react-icons/si";
 import { config } from "@/data/config";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 import SectionWrapper from "../ui/section-wrapper";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const { t } = useLocale();
 
   return (
     <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
@@ -35,7 +36,7 @@ const HeroSection = () => {
                       "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    你好，我是
+                    {t.hero.greeting}
                   </p>
                 </BlurIn>
 
@@ -47,7 +48,7 @@ const HeroSection = () => {
                       "cursor-default text-edge-outline font-display "
                     )}
                   >
-                    {config.author}
+                    {t.name}
                   </h1>
                 </BlurIn>
                 <BlurIn delay={1.2}>
@@ -57,16 +58,7 @@ const HeroSection = () => {
                       "cursor-default sm:text-xl md:text-xl bg-clip-text max-w-xl"
                     )}
                   >
-                    全栈开发，参与创作者 Agent 开发，并主导产品数据后台
-                  </p>
-                  <p
-                    className={cn(
-                      "md:self-start mt-1 font-normal text-sm text-slate-400 dark:text-zinc-500",
-                      "cursor-default sm:text-base max-w-xl"
-                    )}
-                  >
-                    Contributing to the creator agent, and owning the product data
-                    dashboard.
+                    {t.hero.subtitle}
                   </p>
                 </BlurIn>
               </div>
@@ -75,7 +67,7 @@ const HeroSection = () => {
                   <BoxReveal delay={2} width="fit-content">
                     <Link href={"#contact"}>
                       <Button variant={"outline"} className="block w-full overflow-hidden">
-                        联系
+                        {t.hero.contact}
                       </Button>
                     </Link>
                   </BoxReveal>
@@ -85,7 +77,7 @@ const HeroSection = () => {
                         href={config.social.github}
                         target="_blank"
                         className="cursor-can-hover"
-                        aria-label="GitHub：YUAN-NUYDOAH"
+                        aria-label={t.hero.githubAria}
                       >
                         <Button variant={"outline"}>
                           <SiGithub size={24} />

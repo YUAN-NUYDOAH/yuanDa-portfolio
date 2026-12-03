@@ -9,16 +9,19 @@ import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
+import { useLocale } from "@/components/i18n/locale-provider";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "请填写姓名"),
-  email: z.string().email("请填写有效邮箱"),
-  message: z.string().min(10, "请再多写几句"),
-});
+const formSchema = (messages: { name: string; email: string; message: string }) =>
+  z.object({
+    fullName: z.string().min(2, messages.name),
+    email: z.string().email(messages.email),
+    message: z.string().min(10, messages.message),
+  });
 
-type FieldErrors = Partial<Record<keyof z.infer<typeof formSchema>, string>>;
+type FieldErrors = Partial<Record<"fullName" | "email" | "message", string>>;
 
 const ContactForm = () => {
+  const { t } = useLocale();
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [message, setMessage] = React.useState("");
@@ -32,7 +35,11 @@ const ContactForm = () => {
     e.preventDefault();
     setErrors({});
 
-    const result = formSchema.safeParse({ fullName, email, message });
+    const result = formSchema({
+      name: t.contact.errorName,
+      email: t.contact.errorEmail,
+      message: t.contact.errorMessage,
+    }).safeParse({ fullName, email, message });
     if (!result.success) {
       const fieldErrors: FieldErrors = {};
       result.error.issues.forEach((issue) => {
@@ -55,8 +62,8 @@ const ContactForm = () => {
         throw new Error(data.error || `Request failed (${res.status})`);
       }
       toast({
-        title: "已收到",
-        description: "我会尽快回复。",
+        title: t.contact.successTitle,
+        description: t.contact.successBody,
         variant: "default",
         className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
       });
@@ -70,8 +77,8 @@ const ContactForm = () => {
       }, 1000);
     } catch (err) {
       toast({
-        title: "Error",
-        description: "发送失败，请稍后再试。",
+        title: t.contact.errorTitle,
+        description: t.contact.errorBody,
         className: cn(
           "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
         ),
@@ -84,10 +91,10 @@ const ContactForm = () => {
     <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit} aria-busy={loading}>
       <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
         <LabelInputContainer>
-          <Label htmlFor="fullname">姓名</Label>
+          <Label htmlFor="fullname">{t.contact.name}</Label>
           <Input
             id="fullname"
-            placeholder="你的姓名"
+            placeholder={t.contact.namePlaceholder}
             type="text"
             value={fullName}
             onChange={(e) => { setFullName(e.target.value); setErrors((p) => ({ ...p, fullName: undefined })); }}
@@ -95,10 +102,10 @@ const ContactForm = () => {
           {errors.fullName && <p className="text-sm text-red-500">{errors.fullName}</p>}
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">邮箱</Label>
+          <Label htmlFor="email">{t.contact.email}</Label>
           <Input
             id="email"
-            placeholder="you@example.com"
+            placeholder={t.contact.emailPlaceholder}
             type="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: undefined })); }}
@@ -107,16 +114,16 @@ const ContactForm = () => {
         </LabelInputContainer>
       </div>
       <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">留言</Label>
+        <Label htmlFor="content">{t.contact.message}</Label>
         <Textarea
-          placeholder="想交流的事情"
+          placeholder={t.contact.messagePlaceholder}
           id="content"
           value={message}
           onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
         />
         {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
         <p className="text-sm text-muted-foreground">
-          不会将你的信息用于其他用途。Your details will not be used for anything else.
+          {t.contact.privacy}
         </p>
       </div>
       <Button
@@ -127,11 +134,11 @@ const ContactForm = () => {
         {loading ? (
           <div className="flex items-center justify-center">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>请稍候</p>
+            <p>{t.contact.sending}</p>
           </div>
         ) : (
           <div className="flex items-center justify-center">
-            发送 <ChevronRight className="w-4 h-4 ml-4" />
+            {t.contact.send} <ChevronRight className="w-4 h-4 ml-4" />
           </div>
         )}
         <BottomGradient />

@@ -7,6 +7,7 @@ import Image from "./image/image";
 import MotionToggle from "@/components/motion-toggle";
 
 import { links } from "@/components/header/config";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 interface IndexProps {
@@ -19,6 +20,11 @@ interface SelectedLinkState {
 }
 
 const Index: React.FC<IndexProps> = ({ setIsActive }) => {
+  const { t } = useLocale();
+  const localizedLinks = links.map((link) => ({
+    ...link,
+    title: t.nav[link.id],
+  }));
   const [selectedLink, setSelectedLink] = useState<SelectedLinkState>({
     isActive: false,
     index: 0,
@@ -38,14 +44,14 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
       <div className={cn(styles.wrapper, 'flex justify-end sm:justify-start')}>
         <div className={styles.container}>
           <Body
-            links={links}
+            links={localizedLinks}
             selectedLink={selectedLink}
             setSelectedLink={setSelectedLink}
             setIsActive={setIsActive}
           />
         </div>
         <Image
-          src={links[selectedLink.index].thumbnail}
+          src={localizedLinks[selectedLink.index].thumbnail}
           isActive={selectedLink.isActive}
         />
       </div>

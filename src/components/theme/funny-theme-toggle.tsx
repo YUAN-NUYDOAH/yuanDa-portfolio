@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 export default function FunnyThemeToggle({
   className,
@@ -12,6 +13,7 @@ export default function FunnyThemeToggle({
   className?: string;
 }) {
   const { setTheme, resolvedTheme } = useTheme();
+  const { t } = useLocale();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -72,7 +74,7 @@ export default function FunnyThemeToggle({
     >
       <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0 pointer-events-none" />
       <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100 pointer-events-none" />
-      <span className="sr-only">切换主题</span>
+      <span className="sr-only">{t.theme.toggle}</span>
     </Button>
   );
 }

@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { Button } from "./ui/button";
 import { enableMotion, usePerfProfile } from "@/hooks/use-perf-profile";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 const DISMISS_KEY = "portfolio:motion-nudge-dismissed";
 
@@ -17,6 +18,7 @@ const DISMISS_KEY = "portfolio:motion-nudge-dismissed";
  */
 export default function MotionNudge() {
   const { ready, rawReducedMotion, motionEnabled, lowEnd } = usePerfProfile();
+  const { t } = useLocale();
   const [dismissed, setDismissed] = React.useState(true);
 
   React.useEffect(() => {
@@ -51,24 +53,23 @@ export default function MotionNudge() {
     >
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label={t.motion.dismiss}
         className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         <X className="size-4" />
       </button>
       <p className="pr-6 text-sm font-medium text-foreground">
-        Reduced motion is on
+        {t.motion.nudgeTitle}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        The interactive 3D scene and animations are turned off. Want the full
-        experience?
+        {t.motion.nudgeBody}
       </p>
       <div className="mt-3 flex gap-2">
         <Button size="sm" onClick={enableMotion}>
-          Enable 3D
+          {t.motion.enable3d}
         </Button>
         <Button size="sm" variant="ghost" onClick={dismiss}>
-          No thanks
+          {t.motion.noThanks}
         </Button>
       </div>
     </div>

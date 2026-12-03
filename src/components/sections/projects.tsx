@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogTrigger,
+  ResponsiveDialogTitle,
 } from "../ui/responsive-dialog";
 import { FloatingDock } from "../ui/floating-dock";
 import { ScrollArea } from "../ui/scroll-area";
@@ -18,11 +18,14 @@ import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
 import SlideShow from "../slide-show";
 import { PhotoGallery } from "@/components/photo-lightbox";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { pick } from "@/lib/i18n";
 
 const ProjectsSection = () => {
+  const { t } = useLocale();
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="作品" />
+      <SectionHeader id="projects" title={t.projects.title} />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
@@ -33,72 +36,77 @@ const ProjectsSection = () => {
 };
 
 const ProjectCard = ({ project }: { project: Project }) => {
+  const { locale, t } = useLocale();
   const [isHovered, setIsHovered] = useState(false);
-  const screenshots = projectScreenshots(project);
+  const [open, setOpen] = useState(false);
+  const screenshots = projectScreenshots(project, locale);
+  const title = pick(project.title, locale);
+  const category = pick(project.category, locale);
   const mediaBadge =
     screenshots.length > 1
-      ? `${screenshots.length} 张截图`
+      ? t.projects.screenshotCount(screenshots.length)
       : project.photos && project.photos.length > 1
-        ? `${project.photos.length} 张照片`
+        ? t.projects.photoCount(project.photos.length)
         : null;
+
+  const openCard = () => setOpen(true);
 
   return (
     <div className="flex items-center justify-center">
-      <ResponsiveDialog>
-        <ResponsiveDialogTrigger asChild>
-          <div
-            role="button"
-            tabIndex={0}
-            className="group relative w-full max-w-[400px] h-auto cursor-pointer rounded-lg overflow-hidden bg-transparent ring-1 ring-white/5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            style={{ aspectRatio: "3/2" }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                event.currentTarget.click();
-              }
-            }}
-          >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
-            <ScrollingPreview
-              src={project.src}
-              previewSrcs={screenshots.map((shot) => shot.src)}
-              alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
-              isHovered={isHovered}
-            />
-            {mediaBadge ? (
-              <div className="pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md">
-                {mediaBadge}
-              </div>
-            ) : null}
-            <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
-              <div className="flex flex-col h-full items-start justify-end p-4">
-                <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  {project.title}
-                </div>
-                <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
-                  {project.category}
-                </div>
-              </div>
+      <div
+        role="button"
+        tabIndex={0}
+        className="group relative w-full max-w-[400px] h-auto cursor-pointer rounded-lg overflow-hidden bg-transparent ring-1 ring-white/5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        style={{ aspectRatio: "3/2" }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={() => setIsHovered(true)}
+        onBlur={() => setIsHovered(false)}
+        onClick={openCard}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openCard();
+          }
+        }}
+      >
+        {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
+            the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
+        <ScrollingPreview
+          src={project.src}
+          previewSrcs={screenshots.map((shot) => shot.src)}
+          alt={title}
+          bg={`/assets/backgrounds/${project.id}.jpg`}
+          isHovered={isHovered}
+        />
+        {mediaBadge ? (
+          <div className="pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md">
+            {mediaBadge}
+          </div>
+        ) : null}
+        <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
+          <div className="flex flex-col h-full items-start justify-end p-4">
+            <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+              {title}
+            </div>
+            <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
+              {category}
             </div>
           </div>
-        </ResponsiveDialogTrigger>
+        </div>
+      </div>
 
+      <ResponsiveDialog open={open} onOpenChange={setOpen}>
         <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
           {/* Sticky header */}
           <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
-                  {project.title}
-                </h4>
+                <ResponsiveDialogTitle className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
+                  {title}
+                </ResponsiveDialogTitle>
                 <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
-                  {project.category}
+                  {category}
                 </span>
               </div>
               <div className="shrink-0 flex items-center gap-4">
@@ -108,13 +116,13 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     target="_blank"
                     className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
                   >
-                    Source
+                    {t.projects.source}
                   </Link>
                 )}
                 {project.live && project.live !== "#" && (
                   <Link href={project.live} target="_blank">
                     <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
-                      Visit
+                      {t.projects.visit}
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                   </Link>
@@ -136,7 +144,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.frontend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Frontend
+                      {t.projects.frontend}
                     </span>
                     <FloatingDock items={project.skills.frontend} />
                   </div>
@@ -144,7 +152,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.backend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Backend
+                      {t.projects.backend}
                     </span>
                     <FloatingDock items={project.skills.backend} />
                   </div>
@@ -160,11 +168,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                {project.content}
+                {pick(project.content, locale)}
                 {screenshots.length > 0 && (
                   <div className="mt-10">
                     <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      截图
+                      {t.projects.screenshots}
                     </p>
                     <SlideShow images={screenshots} />
                   </div>
@@ -172,7 +180,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.photos && project.photos.length > 0 && (
                   <div className="mt-10">
                     <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      照片
+                      {t.projects.photos}
                     </p>
                     <PhotoGallery photos={project.photos} variant="feature" />
                   </div>

@@ -1,4 +1,4 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import { EXPERIENCE, PRESENT, SkillNames, SKILLS } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -6,8 +6,11 @@ import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PhotoGallery } from "@/components/photo-lightbox";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { pick } from "@/lib/i18n";
 
 const ExperienceSection = () => {
+  const { t } = useLocale();
   return (
     <SectionWrapper
       id="experience"
@@ -16,8 +19,7 @@ const ExperienceSection = () => {
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="经历"
-          desc="Experience"
+          title={t.experience.title}
           className="mb-12 md:mb-20 mt-0"
         />
 
@@ -43,6 +45,7 @@ const ExperienceCard = ({
   experience: (typeof EXPERIENCE)[0];
   index: number;
 }) => {
+  const { locale, t } = useLocale();
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -65,7 +68,7 @@ const ExperienceCard = ({
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1">
               <CardTitle className="text-xl font-bold tracking-tight">
-                {experience.title}
+                {pick(experience.title, locale)}
               </CardTitle>
               <div className="text-base font-medium text-muted-foreground">
                 {experience.company}
@@ -76,7 +79,8 @@ const ExperienceCard = ({
                 <span className="absolute left-[3.5px] md:left-auto md:right-[3.5px] top-2 bottom-2 w-px bg-border" />
               )}
               {experience.periods.map((p, i) => {
-                const active = p.end === "至今" || p.end === "Present";
+                const active = p.end === PRESENT;
+                const endLabel = active ? t.experience.present : p.end;
                 return (
                   <li
                     key={i}
@@ -98,7 +102,7 @@ const ExperienceCard = ({
                         )}
                       />
                     </span>
-                    {p.start} - {p.end}
+                    {p.start} - {endLabel}
                   </li>
                 );
               })}
@@ -109,12 +113,7 @@ const ExperienceCard = ({
           <ul className="list-disc list-outside ml-4 space-y-3 text-base text-muted-foreground leading-relaxed">
             {experience.description.map((point, i) => (
               <li key={i}>
-                <span className="text-foreground/90">{point.zh}</span>
-                {point.en && (
-                  <span className="mt-0.5 block text-sm text-muted-foreground/80">
-                    {point.en}
-                  </span>
-                )}
+                <span className="text-foreground/90">{pick(point, locale)}</span>
               </li>
             ))}
           </ul>

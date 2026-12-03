@@ -9,7 +9,8 @@ import Nav from "./nav";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
-import { config } from "@/data/config";
+import { useLocale } from "@/components/i18n/locale-provider";
+import LanguageSwitcher from "@/components/i18n/language-switcher";
 import OnlineUsers from "../realtime/online-users";
 
 interface HeaderProps {
@@ -21,6 +22,7 @@ interface HeaderProps {
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const isHome = usePathname() === "/";
+  const { t } = useLocale();
   return (
     <motion.header
       className={cn(
@@ -53,10 +55,11 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       <div className={cn(styles.bar, "flex items-center justify-between")}>
         <Link href="/" className="flex items-center justify-center">
           <Button variant={"link"} className="text-md">
-            {config.author}
+            {t.name}
           </Button>
         </Link>
 
+        <LanguageSwitcher className="mr-3 hidden md:inline-flex" />
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
         {isHome && process.env.NEXT_PUBLIC_WS_URL && (
           <div className="flex items-center">
@@ -67,7 +70,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
-          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-label={isActive ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={isActive}
           className={cn(
             styles.el,
@@ -79,10 +82,10 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
               variants={opacity}
               animate={!isActive ? "open" : "closed"}
             >
-              Menu
+              {t.nav.menu}
             </motion.p>
             <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
+              {t.nav.close}
             </motion.p>
           </div>
           <div

@@ -5,6 +5,8 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SitePhoto } from "@/data/photos";
+import { localizePhoto } from "@/data/photos";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 type PhotoGalleryProps = {
   photos: SitePhoto[];
@@ -18,6 +20,7 @@ export function PhotoGallery({
   className,
   variant = "thumbs",
 }: PhotoGalleryProps) {
+  const { locale, t } = useLocale();
   const [index, setIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,7 +41,9 @@ export function PhotoGallery({
           className
         )}
       >
-        {photos.map((photo, i) => (
+        {photos.map((photo, i) => {
+          const local = localizePhoto(photo, locale);
+          return (
           <li key={photo.src} className={variant === "feature" ? "min-w-0" : undefined}>
             <button
               type="button"
@@ -50,12 +55,12 @@ export function PhotoGallery({
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 variant === "feature" && "w-full aspect-[3/2]"
               )}
-              aria-label={`查看照片：${photo.caption}`}
+              aria-label={t.photos.view(local.caption)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={photo.thumbSrc}
-                alt={photo.alt}
+                src={local.thumbSrc}
+                alt={local.alt}
                 className={cn(
                   "object-cover",
                   variant === "feature"
@@ -72,11 +77,12 @@ export function PhotoGallery({
                     "opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                 )}
               >
-                {photo.caption}
+                {local.caption}
               </span>
             </button>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <PhotoLightbox photos={photos} index={index} onIndexChange={setIndex} />
     </>
@@ -92,8 +98,9 @@ export function PhotoLightbox({
   index: number | null;
   onIndexChange: (index: number | null) => void;
 }) {
+  const { locale, t } = useLocale();
   const open = index !== null;
-  const current = index !== null ? photos[index] : undefined;
+  const current = index !== null ? localizePhoto(photos[index], locale) : undefined;
   const hasMany = photos.length > 1;
 
   const go = (dir: -1 | 1) => {
@@ -127,15 +134,15 @@ export function PhotoLightbox({
           }}
         >
           <DialogPrimitive.Title className="sr-only">
-            {current?.caption ?? "照片"}
+            {current?.caption ?? t.photos.photo}
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            {current?.captionEn ?? current?.alt ?? "点击背景或按 Esc 关闭"}
+            {current?.alt ?? t.photos.closeHint}
           </DialogPrimitive.Description>
 
           <DialogPrimitive.Close
             className="absolute right-4 top-4 z-10 rounded-full p-2 text-white/80 ring-offset-black transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            aria-label="关闭"
+            aria-label={t.photos.close}
           >
             <X className="h-5 w-5" />
           </DialogPrimitive.Close>
@@ -151,7 +158,7 @@ export function PhotoLightbox({
                     type="button"
                     onClick={() => go(-1)}
                     className="absolute left-0 top-1/2 z-10 -translate-x-1 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white/85 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:-translate-x-14"
-                    aria-label="上一张"
+                    aria-label={t.photos.prev}
                   >
                     <ChevronLeft className="h-6 w-6" />
                   </button>
@@ -159,7 +166,7 @@ export function PhotoLightbox({
                     type="button"
                     onClick={() => go(1)}
                     className="absolute right-0 top-1/2 z-10 translate-x-1 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white/85 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:translate-x-14"
-                    aria-label="下一张"
+                    aria-label={t.photos.next}
                   >
                     <ChevronRight className="h-6 w-6" />
                   </button>
@@ -174,9 +181,6 @@ export function PhotoLightbox({
               />
               <div className="mt-3 max-w-xl px-8 text-center">
                 <p className="text-sm text-white/90">{current.caption}</p>
-                {current.captionEn && (
-                  <p className="mt-0.5 text-xs text-white/50">{current.captionEn}</p>
-                )}
                 {hasMany && index !== null && (
                   <p className="mt-1 font-mono text-[11px] text-white/40">
                     {index + 1} / {photos.length}

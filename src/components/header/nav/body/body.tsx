@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import LanguageSwitcher from "@/components/i18n/language-switcher";
 
 interface SelectedLink {
   isActive: boolean;
@@ -56,7 +57,10 @@ export default function Body({
 
   return (
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
-      <FunnyThemeToggle className="w-6 h-6 mr-6 flex md:hidden" />
+      <div className="mr-6 flex items-center gap-3 md:hidden">
+        <LanguageSwitcher />
+        <FunnyThemeToggle className="w-6 h-6" />
+      </div>
       {links.map((link, index) => {
         const { title, href, target } = link;
 

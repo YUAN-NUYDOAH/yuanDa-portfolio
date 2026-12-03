@@ -4,12 +4,14 @@ import * as React from "react";
 import { X } from "lucide-react";
 import { config } from "@/data/config";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/locale-provider";
 
 // unset (the default) = nothing renders. set it only while migrating off an old domain.
 const legacyHost = process.env.NEXT_PUBLIC_LEGACY_HOST;
 const DISMISS_KEY = "portfolio:domain-move-dismissed";
 
 export default function DomainNotice() {
+  const { t } = useLocale();
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
@@ -30,7 +32,7 @@ export default function DomainNotice() {
     }
   };
 
-  if (!show) return null;
+  if (!show || !legacyHost) return null;
 
   return (
     <div
@@ -42,15 +44,11 @@ export default function DomainNotice() {
       )}
     >
       <p className="text-xs leading-relaxed text-muted-foreground">
-        <span className="line-through">{legacyHost}</span> is now{" "}
-        <span className="font-medium text-foreground">
-          {new URL(config.site).host}
-        </span>{" "}
-        — update your bookmarks.
+        {t.domain.nowAt(legacyHost, new URL(config.site).host)}
       </p>
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label={t.domain.dismiss}
         className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         <X className="size-4" />

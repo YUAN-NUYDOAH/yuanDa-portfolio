@@ -13,6 +13,8 @@ import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
 import { createCounterMotion } from "./counter-motion";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { pick } from "@/lib/i18n";
 
 const SceneCanvas = memo(ChibiScene);
 const SCENE_STYLE: CSSProperties = {
@@ -33,9 +35,12 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
+  const { locale, t } = useLocale();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill, icon: skill.keyboardIcon ?? skill.icon,
-  }))), []);
+    ...skill,
+    icon: skill.keyboardIcon ?? skill.icon,
+    shortDescription: pick(skill.shortDescription, locale),
+  }))), [locale]);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
@@ -189,11 +194,11 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       />
       {section === "skills" && ready && (
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
-          <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
+          <p className="sr-only">{available ? t.keyboard.presses(total.toLocaleString(locale === "zh" ? "zh-CN" : "en-US")) : t.keyboard.unavailable}</p>
           <div aria-live="polite" className="sr-only">
-            <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
+            <p className="text-xl font-semibold">{selected?.label ?? t.keyboard.explore}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {selected?.shortDescription ?? "Hover, tap, or press a key"}
+              {selected?.shortDescription ?? t.keyboard.hint}
             </p>
           </div>
           <a
@@ -202,7 +207,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
             rel="noreferrer"
             className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
           >
-            Rendered with Chibi
+            {t.keyboard.renderedWith}
           </a>
         </div>
       )}
