@@ -4,12 +4,14 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionary";
 import {
+  htmlLang,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
   type Locale,
@@ -31,6 +33,10 @@ export function LocaleProvider({
   children: ReactNode;
 }) {
   const router = useRouter();
+
+  useEffect(() => {
+    document.documentElement.lang = htmlLang[locale];
+  }, [locale]);
 
   const setLocale = useCallback(
     (next: Locale) => {

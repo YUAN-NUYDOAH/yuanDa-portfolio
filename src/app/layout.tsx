@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Noto_Sans_SC, Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
@@ -9,7 +10,7 @@ import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
-import { getDictionary, htmlLang } from "@/lib/i18n";
+import { DEFAULT_LOCALE, getDictionary, htmlLang } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/get-locale";
 
 /* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
@@ -74,16 +75,26 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
+async function LocalizedApp({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+
+  return (
+    <Providers locale={locale}>
+      <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
+        {children}
+      </SiteFrame>
+    </Providers>
+  );
+}
+
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const locale = await getLocale();
-
   return (
     <html
-      lang={htmlLang[locale]}
+      lang={htmlLang[DEFAULT_LOCALE]}
       className={[
         spaceGroteskSans.variable,
         unbounded.variable,
@@ -108,11 +119,9 @@ export default async function RootLayout({
         )}
       </head>
       <body>
-        <Providers locale={locale}>
-          <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
-            {children}
-          </SiteFrame>
-        </Providers>
+        <Suspense>
+          <LocalizedApp>{children}</LocalizedApp>
+        </Suspense>
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}

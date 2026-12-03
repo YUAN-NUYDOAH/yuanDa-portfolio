@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import NotFoundMeme from "@/components/not-found-meme";
-import { getDictionary } from "@/lib/i18n";
+import { DEFAULT_LOCALE, getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/get-locale";
+import type { Dictionary } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = getDictionary(await getLocale());
@@ -13,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function NotFoundPage() {
-  const t = getDictionary(await getLocale());
+function NotFoundView({ t }: { t: Dictionary }) {
   return (
     <main className="flex min-h-[100svh] flex-col items-center justify-center px-6 pb-16 pt-32 text-center">
       <p className="font-display text-7xl font-bold tracking-tight sm:text-8xl" aria-hidden="true">
@@ -35,5 +36,18 @@ export default async function NotFoundPage() {
         {t.notFound.back}
       </Link>
     </main>
+  );
+}
+
+async function NotFoundContent() {
+  const t = getDictionary(await getLocale());
+  return <NotFoundView t={t} />;
+}
+
+export default function NotFoundPage() {
+  return (
+    <Suspense fallback={<NotFoundView t={getDictionary(DEFAULT_LOCALE)} />}>
+      <NotFoundContent />
+    </Suspense>
   );
 }
