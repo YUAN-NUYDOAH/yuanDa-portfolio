@@ -1,5 +1,9 @@
-import { redirect } from "next/navigation";
+import ResumeView from "./resume-view";
 
 export default function ResumePage() {
-  redirect("/");
+  return (
+    <main className="min-h-screen bg-background">
+      <ResumeView />
+    </main>
+  );
 }

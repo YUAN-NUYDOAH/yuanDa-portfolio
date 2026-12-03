@@ -201,22 +201,12 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         onEvent={onEvent}
       />
       {section === "skills" && ready && (
-        <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
-          <p className="sr-only">{available ? t.keyboard.presses(total.toLocaleString(locale === "zh" ? "zh-CN" : "en-US")) : t.keyboard.unavailable}</p>
-          <div aria-live="polite" className="sr-only">
-            <p className="text-xl font-semibold">{selected?.label ?? t.keyboard.explore}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {selected?.shortDescription ?? t.keyboard.hint}
-            </p>
+        <div className="sr-only">
+          <p>{available ? t.keyboard.presses(total.toLocaleString(locale === "zh" ? "zh-CN" : "en-US")) : t.keyboard.unavailable}</p>
+          <div aria-live="polite">
+            <p>{selected?.label ?? t.keyboard.explore}</p>
+            <p>{selected?.shortDescription ?? t.keyboard.hint}</p>
           </div>
-          <a
-            href="https://www.npmjs.com/package/@chibi3d/runtime"
-            target="_blank"
-            rel="noreferrer"
-            className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
-          >
-            {t.keyboard.renderedWith}
-          </a>
         </div>
       )}
     </>

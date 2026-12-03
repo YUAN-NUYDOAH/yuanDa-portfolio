@@ -40,8 +40,15 @@ next-env.d.ts
 
 src/app/(components)
 
-# raw screenshot dump — source images; optimized versions live in each project dir
+# Media policy: only commit optimized assets that are referenced by the site.
+# Never dump phone photos, Screen Studio exports, or template leftovers here.
 public/assets/projects-screenshots/raw/
+public/assets/projects-screenshots/_exports/
+public/assets/**/raw/
+public/assets/**/exports/
+public/assets/**/*.orig.*
+public/assets/**/*-original.*
+public/assets/**/*-full.*
 
 # certificate originals that may contain personal ID numbers
 /private-originals/

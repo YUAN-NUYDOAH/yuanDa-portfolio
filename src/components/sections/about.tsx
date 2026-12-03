@@ -1,5 +1,6 @@
 import { SectionHeader } from "./section-header";
 import SectionWrapper from "../ui/section-wrapper";
+import ReadablePanel from "../ui/readable-panel";
 import { useLocale } from "@/components/i18n/locale-provider";
 
 const AboutSection = () => {
@@ -15,19 +16,11 @@ const AboutSection = () => {
           title={t.about.title}
           className="mb-10 md:mb-14 mt-0"
         />
-        <div className="space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
-          <div className="space-y-2">
-            <p className="text-foreground">{t.about.school}</p>
-            <p>{t.about.college}</p>
-            <p>{t.about.major}</p>
-            <p className="font-mono text-sm text-muted-foreground/90">
-              2024.09 – 2028.06
-            </p>
-          </div>
-          <div className="space-y-2">
-            <p>{t.about.intern}</p>
-          </div>
-        </div>
+        <ReadablePanel className="space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
+          {t.about.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </ReadablePanel>
       </div>
     </SectionWrapper>
   );

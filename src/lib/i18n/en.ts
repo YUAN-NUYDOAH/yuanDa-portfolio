@@ -3,11 +3,11 @@ import type { Dictionary } from "./zh";
 export const en: Dictionary = {
   name: "Evelyn",
   meta: {
-    title: "Evelyn｜Full-stack Developer",
+    title: "Evelyn｜AI Interactive Narrative · Creator Agent",
     description:
-      "Evelyn's personal homepage. Full-stack development: contributing to the creator agent, and independently owning the product data dashboard. Junior in Virtual Reality Technology at Communication University of Zhejiang.",
+      "Evelyn's portfolio. Building AI interactive narrative for female users: contributing to the creator agent, and independently owning the data dashboard.",
     descriptionShort:
-      "Full-stack development: contributing to the creator agent, and independently owning the product data dashboard.",
+      "Building AI interactive narrative for female users: contributing to the creator agent, and independently owning the data dashboard.",
     ogAlt: "Portfolio preview",
     keywords: [
       "Evelyn",
@@ -38,22 +38,29 @@ export const en: Dictionary = {
   hero: {
     greeting: "Hello, I'm",
     subtitle:
-      "Full-stack development: contributing to the creator agent, and independently owning the product data dashboard",
+      "Building AI interactive narrative for female users: contributing to the creator agent, and independently owning the data dashboard",
     contact: "Contact",
+    resume: "Résumé",
+    resumeDownload: "Download PDF",
     githubAria: "GitHub: YUAN-NUYDOAH",
+  },
+  resume: {
+    backHome: "Back to home",
+    print: "Print",
   },
   about: {
     title: "About",
-    school: "Communication University of Zhejiang",
-    college: "School of Television and Audiovisual Arts (School of Documentary)",
-    major: "Virtual Reality Technology · Junior",
-    intern:
-      "Currently a fullstack intern at Pixel Move, working on Walala, an AI interactive narrative product for female users: contributing to the creator agent, and independently owning the product data dashboard.",
+    body: [
+      "Full-stack intern at Pixel Move on Walala, an AI interactive narrative product for female users.",
+      "On the creator agent I work on workflow UI, story-tree modes, quotas, and onboarding — connecting generation to publishable stories. I independently own the data stack from event tracking and ingestion through daily rollups to engagement and retention dashboards.",
+      "Programming contests: Lanqiao Cup Python provincial first / national second, and bronze at the 2026 CCPC Girls' Session; team member on the national innovation program Xin'an Nuanyi (not the lead).",
+    ],
   },
   skills: {
     title: "Skills",
     tools: "Tools I use often",
     pressKey: "Press a key",
+    keyboardHint: "Hover, click a key, or use keyboard shortcuts (e.g. J, S) for details",
   },
   experience: {
     title: "Experience",
@@ -79,7 +86,12 @@ export const en: Dictionary = {
   contact: {
     title: "Contact",
     heading: "Leave a message",
-    description: "You can leave a message with the form.",
+    githubHeading: "GitHub",
+    githubBody: "See open-source work and contributions — recruiting conversations welcome here too.",
+    githubCta: "Open GitHub",
+    formNote:
+      "The form delivers only after mail is configured on the server; GitHub is the most reliable channel today.",
+    description: "GitHub is the fastest channel; you can also use the form below once email delivery is configured.",
     descriptionBeforeEmail: "You can also email",
     descriptionAfterEmail: ", or leave a message here.",
     name: "Name",
@@ -100,7 +112,7 @@ export const en: Dictionary = {
     errorMessage: "Please write a little more",
   },
   footer: {
-    basedOn: (name: string) => `Based on ${name}'s 3D Portfolio template (MIT).`,
+    craftedWith: "Built with Next.js · TypeScript · Chibi 3D · i18n",
     switchToEnglish: "English",
     switchToChinese: "中文",
     switchToEnglishAria: "Switch to English",
@@ -144,7 +156,6 @@ export const en: Dictionary = {
     hint: "Hover, tap, or press a key",
     presses: (count: string) => `${count} keyboard presses by all visitors`,
     unavailable: "Shared keyboard count unavailable",
-    renderedWith: "Rendered with Chibi",
   },
   notFound: {
     metaTitle: "404 - Page Not Found",

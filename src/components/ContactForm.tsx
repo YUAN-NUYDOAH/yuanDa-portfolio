@@ -58,8 +58,13 @@ const ContactForm = () => {
         body: JSON.stringify({ fullName, email, message }),
       });
       if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || `Request failed (${res.status})`);
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 503) {
+          throw new Error("not_configured");
+        }
+        throw new Error(
+          typeof data.error === "string" ? data.error : `Request failed (${res.status})`,
+        );
       }
       toast({
         title: t.contact.successTitle,
@@ -76,9 +81,11 @@ const ContactForm = () => {
         clearTimeout(timer);
       }, 1000);
     } catch (err) {
+      const notConfigured =
+        err instanceof Error && err.message === "not_configured";
       toast({
-        title: t.contact.errorTitle,
-        description: t.contact.errorBody,
+        title: notConfigured ? t.contact.errorTitle : t.contact.errorTitle,
+        description: notConfigured ? t.contact.formNote : t.contact.errorBody,
         className: cn(
           "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
         ),

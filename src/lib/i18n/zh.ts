@@ -1,10 +1,10 @@
 export const zh = {
   name: "笪媛媛",
   meta: {
-    title: "笪媛媛｜全栈开发",
+    title: "笪媛媛｜AI 交互叙事 · Creator Agent",
     description:
-      "笪媛媛的个人主页。全栈开发，参与创作者 Agent 开发，并主导产品数据后台。浙江传媒学院虚拟现实技术专业大三。",
-    descriptionShort: "全栈开发，参与创作者 Agent 开发，并主导产品数据后台。",
+      "笪媛媛的个人主页。做面向女性用户的 AI 交互叙事：参与创作者 Agent，并独立负责数据后台。",
+    descriptionShort: "做面向女性用户的 AI 交互叙事：参与创作者 Agent，并独立负责数据后台。",
     ogAlt: "个人主页预览",
     keywords: [
       "笪媛媛",
@@ -34,22 +34,29 @@ export const zh = {
   },
   hero: {
     greeting: "你好，我是",
-    subtitle: "全栈开发，参与创作者 Agent 开发，并主导产品数据后台",
+    subtitle: "做面向女性用户的 AI 交互叙事：参与创作者 Agent，并独立负责数据后台",
     contact: "联系",
+    resume: "简历",
+    resumeDownload: "下载 PDF",
     githubAria: "GitHub：YUAN-NUYDOAH",
+  },
+  resume: {
+    backHome: "返回首页",
+    print: "打印",
   },
   about: {
     title: "关于",
-    school: "浙江传媒学院",
-    college: "电视与视听艺术学院（纪录片学院）",
-    major: "虚拟现实技术 · 大三",
-    intern:
-      "目前在 Pixel Move 实习，参与面向女性用户的 AI 交互叙事产品 Walala。参与创作者 Agent 开发，并主导产品数据后台。",
+    body: [
+      "现在在 Pixel Move 做全栈实习，产品是 Walala——面向女性用户的 AI 交互叙事应用。",
+      "一边参与创作者 Agent：工作流界面、故事树与结局模式、额度与引导，把生成链路接到可发布的故事。一边独立负责数据后台，把埋点、入库、日粒度预聚合做成运营能看的使用时长、转化与留存看板。",
+      "课余参加程序设计竞赛，蓝桥杯 Python 省一 / 国二，2026 年 CCPC 女生专场铜奖；国家级大创「信安暖驿」项目成员（非负责人）。",
+    ],
   },
   skills: {
     title: "技能",
     tools: "常用工具",
     pressKey: "按一下按键",
+    keyboardHint: "悬停、点击按键，或用键盘快捷键（如 J、S）查看说明",
   },
   experience: {
     title: "经历",
@@ -73,7 +80,12 @@ export const zh = {
   contact: {
     title: "联系",
     heading: "留言",
-    description: "欢迎通过表单留言。",
+    githubHeading: "GitHub",
+    githubBody: "欢迎查看开源仓库与贡献记录；招聘沟通也可直接通过 GitHub 联系我。",
+    githubCta: "打开 GitHub",
+    formNote:
+      "留言表单在服务端配置邮件后才会真正投递；未配置时仍可留言尝试，或优先使用 GitHub。",
+    description: "优先通过 GitHub 联系；也可以在本页留言（需配置邮件服务后才会送达）。",
     descriptionBeforeEmail: "也可以直接发邮件到",
     descriptionAfterEmail: "，或在这里留下你的信息。",
     name: "姓名",
@@ -94,7 +106,7 @@ export const zh = {
     errorMessage: "请再多写几句",
   },
   footer: {
-    basedOn: (name: string) => `基于 ${name} 的 3D Portfolio 模板（MIT）。`,
+    craftedWith: "本站：Next.js · TypeScript · Chibi 3D · 中英双语",
     switchToEnglish: "English",
     switchToChinese: "中文",
     switchToEnglishAria: "Switch to English",
@@ -137,7 +149,6 @@ export const zh = {
     hint: "将鼠标移到按键上，点按，或按下键盘",
     presses: (count: string) => `所有访客共按下 ${count} 次`,
     unavailable: "键盘计数暂不可用",
-    renderedWith: "由 Chibi 渲染",
   },
   notFound: {
     metaTitle: "404 - 页面不存在",

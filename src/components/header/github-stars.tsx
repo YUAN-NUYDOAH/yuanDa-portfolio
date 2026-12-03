@@ -3,7 +3,9 @@ import { getGithubStars } from "@/lib/github-stars";
 import { GitHubStarsButton } from "../ui/shadcn-io/github-stars-button";
 
 export default async function GitHubStars({ className }: { className?: string }) {
-  if (!config.githubUsername || !config.githubRepo) return null;
+  if (!config.showGithubRepoStars || !config.githubUsername || !config.githubRepo) {
+    return null;
+  }
 
   let stars: number;
   try {
@@ -13,6 +15,7 @@ export default async function GitHubStars({ className }: { className?: string })
     console.error(err);
     return null;
   }
+  if (stars < 1) return null;
 
   return (
     <GitHubStarsButton

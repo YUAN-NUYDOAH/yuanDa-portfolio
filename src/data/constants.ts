@@ -259,19 +259,6 @@ export const AWARDS: Award[] = [
     id: 1,
     year: "2026",
     title: {
-      zh: "第十七届蓝桥杯 Python 大学 B 组",
-      en: "17th Lanqiao Cup, Python University Group B",
-    },
-    detail: {
-      zh: "省赛一等奖、国赛二等奖",
-      en: "Provincial first prize, national second prize",
-    },
-    photos: LANQIAO_2026_PHOTOS,
-  },
-  {
-    id: 2,
-    year: "2026",
-    title: {
       zh: "2026 年中国大学生程序设计竞赛-女生专场",
       en: "2026 CCPC Girls' Session",
     },
@@ -281,6 +268,19 @@ export const AWARDS: Award[] = [
       en: "Team: Evelyn, 陈唯一, 梁笑. Certificate CCPCNS2026CDT113AU093B2. Chengdu University of Information Technology, November 1, 2026.",
     },
     photos: CCPC_2026_BRONZE_PHOTOS,
+  },
+  {
+    id: 2,
+    year: "2026",
+    title: {
+      zh: "第十七届蓝桥杯 Python 大学 B 组",
+      en: "17th Lanqiao Cup, Python University Group B",
+    },
+    detail: {
+      zh: "省赛一等奖、国赛二等奖",
+      en: "Provincial first prize, national second prize",
+    },
+    photos: LANQIAO_2026_PHOTOS,
   },
   {
     id: 3,

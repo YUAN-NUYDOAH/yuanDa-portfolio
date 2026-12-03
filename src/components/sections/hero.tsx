@@ -63,8 +63,15 @@ const HeroSection = () => {
                 </BlurIn>
               </div>
               <div className="mt-8 flex flex-col gap-3 w-fit">
-                <div className="md:self-start flex gap-3">
+                <div className="md:self-start flex flex-wrap gap-3">
                   <BoxReveal delay={2} width="fit-content">
+                    <Link href="/resume">
+                      <Button variant={"outline"} className="block w-full overflow-hidden">
+                        {t.hero.resume}
+                      </Button>
+                    </Link>
+                  </BoxReveal>
+                  <BoxReveal delay={2.1} width="fit-content">
                     <Link href={"#contact"}>
                       <Button variant={"outline"} className="block w-full overflow-hidden">
                         {t.hero.contact}

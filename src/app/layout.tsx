@@ -80,7 +80,11 @@ async function LocalizedApp({ children }: { children: React.ReactNode }) {
 
   return (
     <Providers locale={locale}>
-      <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
+      <SiteFrame
+        githubStars={
+          config.showGithubRepoStars ? <GitHubStars className="mr-4" /> : undefined
+        }
+      >
         {children}
       </SiteFrame>
     </Providers>
