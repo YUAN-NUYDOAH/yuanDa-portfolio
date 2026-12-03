@@ -11,7 +11,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
-import projects, { Project, projectScreenshotSrcs } from "@/data/projects";
+import projects, { Project, projectScreenshots } from "@/data/projects";
 import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
@@ -34,7 +34,13 @@ const ProjectsSection = () => {
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
-  const screenshotSrcs = projectScreenshotSrcs(project);
+  const screenshots = projectScreenshots(project);
+  const mediaBadge =
+    screenshots.length > 1
+      ? `${screenshots.length} 张截图`
+      : project.photos && project.photos.length > 1
+        ? `${project.photos.length} 张照片`
+        : null;
 
   return (
     <div className="flex items-center justify-center">
@@ -52,10 +58,16 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
             <ScrollingPreview
               src={project.src}
+              previewSrcs={screenshots.map((shot) => shot.src)}
               alt={project.title}
               bg={`/assets/backgrounds/${project.id}.jpg`}
               isHovered={isHovered}
             />
+            {mediaBadge ? (
+              <div className="pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md">
+                {mediaBadge}
+              </div>
+            ) : null}
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
               <div className="flex flex-col h-full items-start justify-end p-4">
                 <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
@@ -141,12 +153,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 {project.content}
-                {screenshotSrcs.length > 0 && (
+                {screenshots.length > 0 && (
                   <div className="mt-10">
                     <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
                       截图
                     </p>
-                    <SlideShow images={screenshotSrcs} />
+                    <SlideShow images={screenshots} />
                   </div>
                 )}
                 {project.photos && project.photos.length > 0 && (

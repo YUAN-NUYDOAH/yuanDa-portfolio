@@ -51,12 +51,17 @@ const PROJECT_SKILLS = {
   docker: brand("Docker", "docker-mono.svg"),
 };
 
+export type ProjectScreenshot = {
+  file: string;
+  caption: string;
+};
+
 export type Project = {
   id: string;
   category: string;
   title: string;
   src: string;
-  screenshots: string[];
+  screenshots: ProjectScreenshot[];
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
   github?: string;
@@ -64,14 +69,16 @@ export type Project = {
   photos?: SitePhoto[];
 };
 
-export const projectScreenshotSrcs = (
+export const projectScreenshots = (
   project: Pick<Project, "id" | "screenshots">
-): string[] =>
-  project.screenshots.map((file) =>
-    file.startsWith("/") || file.startsWith("http")
-      ? file
-      : `${BASE_PATH}/${project.id}/${file}`
-  );
+): { src: string; caption: string }[] =>
+  project.screenshots.map(({ file, caption }) => ({
+    src:
+      file.startsWith("/") || file.startsWith("http")
+        ? file
+        : `${BASE_PATH}/${project.id}/${file}`,
+    caption,
+  }));
 
 const projects: Project[] = [
   {
@@ -80,14 +87,14 @@ const projects: Project[] = [
     title: "Walala 创作者 Agent Flow",
     src: `${BASE_PATH}/creator-agent-flow/cover.webp`,
     screenshots: [
-      "create-story.webp",
-      "generate-script.webp",
-      "character-settings.webp",
-      "story-tree.webp",
-      "review-publish.webp",
-      "enter-story.webp",
-      "recommended-feed.webp",
-      "character-chat.webp",
+      { file: "create-story.webp", caption: "创作你的故事" },
+      { file: "generate-script.webp", caption: "生成互动剧本" },
+      { file: "character-settings.webp", caption: "角色设置" },
+      { file: "story-tree.webp", caption: "互动故事树" },
+      { file: "review-publish.webp", caption: "检查并发布" },
+      { file: "enter-story.webp", caption: "进入故事" },
+      { file: "recommended-feed.webp", caption: "推荐信息流" },
+      { file: "character-chat.webp", caption: "角色对话" },
     ],
     skills: {
       frontend: [PROJECT_SKILLS.ts],
@@ -136,10 +143,10 @@ const projects: Project[] = [
     title: "Walala 产品数据大盘",
     src: `${BASE_PATH}/walala-dashboard/cover.webp`,
     screenshots: [
-      "overview.webp",
-      "guest-conversion.webp",
-      "user-tracking.webp",
-      "creator-analytics.webp",
+      { file: "overview.webp", caption: "全局看板" },
+      { file: "guest-conversion.webp", caption: "游客转化" },
+      { file: "user-tracking.webp", caption: "用户跟踪" },
+      { file: "creator-analytics.webp", caption: "创作者分析" },
     ],
     skills: {
       frontend: [PROJECT_SKILLS.vue, PROJECT_SKILLS.ts],

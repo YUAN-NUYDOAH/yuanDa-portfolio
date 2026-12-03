@@ -26,15 +26,18 @@ const spring = { type: "spring", stiffness: 320, damping: 30 } as const;
  */
 const Frame = ({
   image,
+  caption,
   onZoom,
   priority,
   onImageLoad,
 }: {
   image: string;
+  caption?: string;
   onZoom: () => void;
   priority?: boolean;
   onImageLoad?: () => void;
 }) => (
+  <>
   <motion.button
     type="button"
     onClick={onZoom}
@@ -48,7 +51,7 @@ const Frame = ({
   >
     <Image
       src={image}
-      alt="Project screenshot"
+      alt={caption || "项目截图"}
       width={1600}
       height={1000}
       priority={priority}
@@ -70,12 +73,30 @@ const Frame = ({
       Expand
     </motion.span>
   </motion.button>
+  {caption ? (
+    <p className="mt-3 text-center font-mono text-sm text-muted-foreground">
+      {caption}
+    </p>
+  ) : null}
+  </>
 );
 
-const SlideShow = ({ images }: { images: string[] }) => {
+export type SlideShowImage = {
+  src: string;
+  caption?: string;
+};
+
+const SlideShow = ({
+  images,
+}: {
+  images: Array<string | SlideShowImage>;
+}) => {
+  const slides = images.map((image) =>
+    typeof image === "string" ? { src: image } : image
+  );
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const isOpen = selectedIndex !== null;
-  const multiple = images.length > 1;
+  const multiple = slides.length > 1;
   const splideRef = useRef<any>(null);
 
   // Next/Image loads asynchronously, so the slide's real height isn't known when
@@ -87,9 +108,9 @@ const SlideShow = ({ images }: { images: string[] }) => {
   const step = useCallback(
     (dir: number) =>
       setSelectedIndex((i) =>
-        i === null ? i : (i + dir + images.length) % images.length
+        i === null ? i : (i + dir + slides.length) % slides.length
       ),
-    [images.length]
+    [slides.length]
   );
 
   // Keyboard navigation while the zoom dialog is open.
@@ -127,10 +148,11 @@ const SlideShow = ({ images }: { images: string[] }) => {
           }}
         >
           <SplideTrack>
-            {images.map((image, idx) => (
-              <SplideSlide key={image}>
+            {slides.map((image, idx) => (
+              <SplideSlide key={image.src}>
                 <Frame
-                  image={image}
+                  image={image.src}
+                  caption={image.caption}
                   priority={idx === 0}
                   onZoom={() => setSelectedIndex(idx)}
                   onImageLoad={remeasure}
@@ -160,15 +182,17 @@ const SlideShow = ({ images }: { images: string[] }) => {
         </Splide>
       ) : (
         <div className="my-2">
-          <Frame image={images[0]} priority onZoom={() => setSelectedIndex(0)} />
+          <Frame image={slides[0].src} caption={slides[0].caption} priority onZoom={() => setSelectedIndex(0)} />
         </div>
       )}
 
       <Dialog open={isOpen} onOpenChange={(open) => !open && setSelectedIndex(null)}>
         <DialogContent className="max-w-[95vw] border-none bg-transparent p-0 shadow-none sm:max-w-[92vw] [&>button]:right-2 [&>button]:top-2 [&>button]:z-10 [&>button]:rounded-full [&>button]:border [&>button]:border-white/15 [&>button]:bg-black/50 [&>button]:p-2 [&>button]:text-white/90 [&>button]:opacity-100 [&>button]:backdrop-blur-md sm:[&>button]:right-3 sm:[&>button]:top-3">
           <DialogHeader className="sr-only">
-            <DialogTitle>Screenshot</DialogTitle>
-            <DialogDescription>Zoomed project screenshot</DialogDescription>
+            <DialogTitle>
+              {isOpen ? slides[selectedIndex].caption || "项目截图" : "项目截图"}
+            </DialogTitle>
+            <DialogDescription>放大后的项目截图</DialogDescription>
           </DialogHeader>
 
           <div
@@ -185,13 +209,20 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 onClick={(e) => e.stopPropagation()}
               >
                 {isOpen && (
-                  <Image
-                    src={images[selectedIndex]}
-                    alt="Project screenshot"
-                    width={1920}
-                    height={1200}
-                    className="h-auto max-h-[88vh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"
-                  />
+                  <figure className="flex flex-col items-center">
+                    <Image
+                      src={slides[selectedIndex].src}
+                      alt={slides[selectedIndex].caption || "项目截图"}
+                      width={1920}
+                      height={1200}
+                      className="h-auto max-h-[88vh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"
+                    />
+                    {slides[selectedIndex].caption ? (
+                      <figcaption className="mt-3 font-mono text-sm text-white/80">
+                        {slides[selectedIndex].caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
                 )}
               </motion.div>
             </AnimatePresence>
@@ -222,7 +253,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 </button>
 
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
-                  {(selectedIndex ?? 0) + 1} / {images.length}
+                  {(selectedIndex ?? 0) + 1} / {slides.length}
                 </div>
               </>
             )}

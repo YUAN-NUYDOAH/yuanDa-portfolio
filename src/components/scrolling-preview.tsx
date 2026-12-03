@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 // Pan speed (CSS px/sec). Higher value = faster scroll.
@@ -16,18 +16,24 @@ const MIN_SCROLL_OVERFLOW = 0.2;
 // project with just a screenshot still looks intentional.
 const FALLBACK_BG = "linear-gradient(135deg, #1e293b, #0f172a)";
 
+const CYCLE_MS = 1800;
+const CROSSFADE = { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const };
+
 /**
  * Card preview: a screenshot floating over a wallpaper. Tall landing pages pan
  * on hover and smoothly return to top on mouse leave; normal (landscape/square)
- * screenshots are shown "cover", centered.
+ * screenshots are shown "cover", centered. If `previewSrcs` has more than one
+ * shot, hover crossfades through them instead of panning a single tall page.
  */
 const ScrollingPreview = ({
   src,
+  previewSrcs = [],
   alt,
   bg,
   isHovered = false,
 }: {
   src: string;
+  previewSrcs?: string[];
   alt: string;
   bg?: string;
   isHovered?: boolean;
@@ -36,6 +42,35 @@ const ScrollingPreview = ({
   const viewportRef = useRef<HTMLDivElement>(null);
   const [scrollPx, setScrollPx] = useState(0);
   const [bgReady, setBgReady] = useState(false);
+  const [cycleIndex, setCycleIndex] = useState(0);
+
+  const previewKey = previewSrcs.join("|");
+  const cycleSrcs = useMemo(
+    () => [...new Set(previewKey.split("|").filter(Boolean))],
+    [previewKey]
+  );
+  const canCycle = !reduceMotion && cycleSrcs.length > 1;
+  const cycling = canCycle && isHovered;
+  const activeSrc = cycling ? cycleSrcs[cycleIndex] : src;
+
+  useEffect(() => {
+    if (!cycling) {
+      setCycleIndex(0);
+      return;
+    }
+    const id = window.setInterval(
+      () => setCycleIndex((i) => (i + 1) % cycleSrcs.length),
+      CYCLE_MS
+    );
+    return () => window.clearInterval(id);
+  }, [cycling, cycleSrcs.length]);
+
+  useEffect(() => {
+    cycleSrcs.forEach((shot) => {
+      const img = new window.Image();
+      img.src = shot;
+    });
+  }, [cycleSrcs]);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,8 +112,7 @@ const ScrollingPreview = ({
   }, [bg]);
 
   const scrolls = scrollPx > 0;
-  const animate = !reduceMotion && scrolls;
-
+  const animate = !reduceMotion && scrolls && !cycling;
   const pan = scrollPx / PAN_SPEED;
 
   return (
@@ -116,34 +150,54 @@ const ScrollingPreview = ({
           border: "1px solid rgba(255,255,255,0.18)",
         }}
       >
-        <motion.div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url("${src}")`,
-            // Tall pages fill width and pan; normal images cover the frame.
-            backgroundSize: scrolls ? "100% auto" : "cover",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: scrolls ? "50% 0%" : "center",
-          }}
-          animate={
-            animate
-              ? {
-                  backgroundPosition: isHovered ? "50% 100%" : "50% 0%",
-                }
-              : { backgroundPosition: scrolls ? "50% 0%" : "center" }
-          }
-          transition={
-            animate
-              ? {
-                  duration: isHovered
-                    ? pan
-                    : Math.min(Math.max(pan * 0.35, 0.4), 0.75),
-                  ease: isHovered ? "linear" : [0.25, 1, 0.5, 1],
-                }
-              : { duration: 0 }
-          }
-        />
+        {cycling ? (
+          <AnimatePresence initial={false} mode="sync">
+            <motion.div
+              key={activeSrc}
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: `url("${activeSrc}")`,
+                backgroundSize: "cover",
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "center",
+              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={CROSSFADE}
+            />
+          </AnimatePresence>
+        ) : (
+          <motion.div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: `url("${src}")`,
+              // Tall pages fill width and pan; normal images cover the frame.
+              backgroundSize: scrolls ? "100% auto" : "cover",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: scrolls ? "50% 0%" : "center",
+            }}
+            animate={
+              animate
+                ? {
+                    backgroundPosition: isHovered ? "50% 100%" : "50% 0%",
+                  }
+                : { backgroundPosition: scrolls ? "50% 0%" : "center" }
+            }
+            transition={
+              animate
+                ? {
+                    duration: isHovered
+                      ? pan
+                      : Math.min(Math.max(pan * 0.35, 0.4), 0.75),
+                    ease: isHovered ? "linear" : [0.25, 1, 0.5, 1],
+                  }
+                : { duration: 0 }
+            }
+          />
+        )}
       </div>
     </div>
   );
