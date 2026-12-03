@@ -50,7 +50,16 @@ const KIT = {
 
 export const KEYBOARD_MODEL_URL = "/assets/keyboard/keycaps.glb";
 
-export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 6): KeyboardScene {
+export type KeyboardSceneCopy = {
+  explore: string;
+  hint: string;
+};
+
+export function createKeyboardScene(
+  skills: readonly KeyboardSkill[],
+  columns = 6,
+  copy: KeyboardSceneCopy = { explore: "Explore my skills", hint: "Hover, tap, or press a key" },
+): KeyboardScene {
   if (!skills.length || skills.length > 96) throw new RangeError("Choose between 1 and 96 keyboard skills");
   if (!Number.isInteger(columns) || columns < 1 || columns > 12) throw new RangeError("Keyboard columns must be between 1 and 12");
   if (new Set(skills.map((s) => s.name)).size !== skills.length) throw new Error("Keyboard skill names must be unique");
@@ -145,7 +154,7 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
       visible: true, castShadow: false, receiveShadow: false, children: [] }, id);
     return id;
   };
-  const defaultLabelId = label("Explore my skills", "Hover, tap, or press a key");
+  const defaultLabelId = label(copy.explore, copy.hint);
   doc.nodes[defaultLabelId].visible = true;
   const keys = skills.map((skill, index): KeyboardKey => {
     // separate groups let placement, motion, and presses compose
@@ -198,10 +207,15 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
 export const resolveKeyboardAsset = async (asset: ChibiDocument["assets"][string]): Promise<string> =>
   asset.name === "keycaps.glb" ? KEYBOARD_MODEL_URL : asset.name;
 
+/** Prefer a real string. Last-resort guard so a Localized object cannot crash .replace. */
+export function asPlainText(text: unknown): string {
+  return typeof text === "string" ? text : "";
+}
+
 /** Rasterized by the texture loader, then rendered on a scene mesh. */
-function descriptionArtwork(text: string): string {
+export function descriptionArtwork(text: unknown): string {
   const lines: string[] = [];
-  const caption = text.replace(/\p{Extended_Pictographic}|[\uFE0F\u200D]/gu, "").trim();
+  const caption = asPlainText(text).replace(/\p{Extended_Pictographic}|[\uFE0F\u200D]/gu, "").trim();
   for (const word of caption.split(/\s+/)) {
     if (!lines.length || lines[lines.length - 1].length + word.length > 28) lines.push(word);
     else lines[lines.length - 1] += ` ${word}`;
@@ -212,16 +226,17 @@ function descriptionArtwork(text: string): string {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-function headingBounds(text: string): { width: number; left: number } {
+function headingBounds(text: unknown): { width: number; left: number } {
+  const title = asPlainText(text);
   const metrics: Record<string, number[]> = headingMetrics;
   let advance = 0;
   let left = Infinity;
   let right = -Infinity;
-  for (const character of text) {
+  for (const character of title) {
     const [width, min, max] = metrics[character] ?? metrics["?"];
     left = Math.min(left, advance + min);
     right = Math.max(right, advance + max);
     advance += width;
   }
-  return text ? { width: right - left, left } : { width: 0, left: 0 };
+  return title ? { width: right - left, left } : { width: 0, left: 0 };
 }

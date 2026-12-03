@@ -36,11 +36,19 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
   const { locale, t } = useLocale();
-  const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill,
-    icon: skill.keyboardIcon ?? skill.icon,
-    shortDescription: pick(skill.shortDescription, locale),
-  }))), [locale]);
+  const scene = useMemo(() => createKeyboardScene(
+    Object.values(SKILLS).map((skill): KeyboardSkill => ({
+      name: skill.name,
+      label: skill.label,
+      shortDescription: pick(skill.shortDescription, locale),
+      color: skill.color,
+      keyboardColor: skill.keyboardColor,
+      icon: skill.keyboardIcon ?? skill.icon,
+      shortcut: skill.shortcut,
+    })),
+    6,
+    { explore: t.keyboard.explore, hint: t.keyboard.hint },
+  ), [locale, t]);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
